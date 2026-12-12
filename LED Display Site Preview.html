@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LED Display Site – Preview</title>
+<meta name="claude:search" content="Static preview of a two-page LED display screen website: a landing page with P2, P4 and P6 product cards and a free quote form, and a thank-you confirmation page. Form submission is simulated. Resembles an advertising LED screen supplier lead-generation site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#d9dee6;--ink:#161b22;--mute:#566274;--led:#ffb020;--ledink:#1a1200;--ok:#12a05a;--err:#c62828;--errbg:#fdecec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--panel:#171c24;--line:#2a313d;--ink:#eef1f5;--mute:#9aa5b5;--ok:#35d07f;--err:#ff6b6b;--errbg:#2a1517}}
+:root[data-theme="dark"]{--bg:#0e1116;--panel:#171c24;--line:#2a313d;--ink:#eef1f5;--mute:#9aa5b5;--ok:#35d07f;--err:#ff6b6b;--errbg:#2a1517}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,6vw,4rem);max-width:16ch}h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+p{max-width:60ch;color:var(--mute)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.sec{padding:56px 20px}
+:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+.cta{display:inline-block;background:var(--led);color:var(--ledink);font:700 1rem 'Hanken Grotesk',sans-serif;border:0;border-radius:8px;padding:14px 26px;cursor:pointer;text-decoration:none;text-align:center}
+.cta:disabled{opacity:.6;cursor:progress}.cta.alt{background:var(--ok);color:#fff}.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.pixels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);gap:6px;padding:10px;align-content:space-between}
+.pixels i{border-radius:50%;background:var(--led);opacity:.1;animation:blink 4s ease-in-out infinite;aspect-ratio:1}
+@keyframes blink{50%{opacity:.5}}
+.hero .wrap{position:relative}
+.products{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.product{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px;cursor:pointer;font:inherit}
+.product:hover{border-color:var(--led)}.product .pitch{font:800 2.3rem 'Bricolage Grotesque',sans-serif;color:#d98a00}
+.product em{color:var(--mute);font-style:normal;font-size:.9rem}
+.why{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.why p{margin:0}
+.quote{display:grid;gap:28px;grid-template-columns:1fr}@media(min-width:860px){.quote{grid-template-columns:.8fr 1.2fr}}
+.form{display:grid;gap:14px;grid-template-columns:1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+@media(min-width:560px){.form{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;font-size:16px;width:100%}
+input[aria-invalid=true]{border-color:var(--err)}small{color:var(--err)}
+.err{color:var(--err);margin:0;background:var(--errbg);padding:10px 12px;border-radius:8px;max-width:none}
+.sim{font-size:.85rem;color:var(--mute);display:flex;gap:8px;align-items:center}.sim input{width:auto}
+.banner{background:var(--panel);border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mute);padding:8px 20px;text-align:center}
+.ty{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px}
+.ty h1{max-width:20ch}.chip{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 16px;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.check{width:92px;height:92px;margin-bottom:12px}
+.check circle{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s ease forwards}
+.check path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto}.check circle,.check path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="banner">Preview only: the form is simulated and no data is saved or tracked.</div>
+
+<div id="home">
+  <section class="hero">
+    <div class="pixels" id="pixels" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>LED display screens for shops, stages and skylines.</h1>
+      <p>P2, P4 and P6 screens, indoor and outdoor. Tell us the size and place; we reply with a priced plan.</p>
+      <a class="cta" href="#quote" data-scroll="quote">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2>Pick the pitch that fits your viewing distance</h2>
+    <div class="products">
+      <button class="product" data-p="P2"><span class="pitch">P2</span><strong>P2 Fine Pitch</strong><span>2 mm pixel gap. Sharp from 2 m away.</span><em>Boardrooms, showrooms, control rooms</em></button>
+      <button class="product" data-p="P4"><span class="pitch">P4</span><strong>P4 Standard</strong><span>4 mm pixel gap. Best balance of price and clarity.</span><em>Retail, lobbies, stages, events</em></button>
+      <button class="product" data-p="P6"><span class="pitch">P6</span><strong>P6 Outdoor</strong><span>6 mm pixel gap. Bright, weather-sealed.</span><em>Hoardings, building faces, roadside</em></button>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <h2>What you get with every order</h2>
+    <div class="why">
+      <div><h3>Supplied and installed</h3><p>One team handles the cabinet, structure, wiring and controller.</p></div>
+      <div><h3>Site survey first</h3><p>We measure the wall and viewing distance before quoting a pitch.</p></div>
+      <div><h3>Warranty and service</h3><p>Spare modules stocked locally; support after handover.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec quote" id="quote">
+    <div><h2>Get a free quote</h2><p>Share your screen size and location. A specialist calls you back.</p></div>
+    <form class="form" id="form" novalidate>
+      <label class="fld">Full name<input name="name" autocomplete="name"><small></small></label>
+      <label class="fld">Mobile number<input name="phone" type="tel" inputmode="tel" placeholder="98765 43210"><small></small></label>
+      <label class="fld">Company name<input name="company" autocomplete="organization"><small></small></label>
+      <label class="fld">City<input name="city" autocomplete="address-level2"><small></small></label>
+      <label class="fld">Product interest<select name="product"><option>P2</option><option>P4</option><option>P6</option><option selected>Not Sure</option></select></label>
+      <label class="fld">Installation type<select name="install"><option>Indoor</option><option>Outdoor</option><option selected>Not Sure</option></select></label>
+      <label class="fld wide">Approximate screen size<input name="dimensions" placeholder="e.g. 10 ft x 6 ft"><small></small></label>
+      <label class="fld wide">Additional requirements (optional)<textarea name="req" rows="3"></textarea></label>
+      <p class="err wide" id="apiErr" role="alert" hidden></p>
+      <button class="cta wide" id="btn">Get a Free Quote</button>
+      <label class="sim wide"><input type="checkbox" id="fail"> Simulate an API failure (to see the retry state)</label>
+    </form>
+  </section>
+</div>
+
+<main id="ty" class="ty" hidden>
+  <svg class="check" id="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+  <h1>Thank You! Your Enquiry Has Been Received.</h1>
+  <p>We appreciate your interest in our LED display solutions. Our team will review your requirements and contact you shortly.</p>
+  <p class="chip" id="chip" hidden></p>
+  <div class="actions">
+    <a class="cta" href="#">Call Now</a>
+    <a class="cta alt" href="#">WhatsApp</a>
+    <a class="cta ghost" href="#" id="back">Back to Home</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var px=$('#pixels');for(var i=0;i<96;i++){var e=document.createElement('i');e.style.animationDelay=((i*37)%900)+'ms';px.appendChild(e)}
+  var form=$('#form'),btn=$('#btn'),apiErr=$('#apiErr'),busy=false,product='';
+
+  function view(){
+    var ty=location.hash==='#thank-you';
+    $('#home').hidden=ty;$('#ty').hidden=!ty;
+    if(ty){
+      $('#chip').hidden=!product||product==='Not Sure';
+      $('#chip').textContent='Product interest: '+product;
+      var c=$('#check');c.replaceWith(c.cloneNode(true));
+      window.scrollTo(0,0);
+    }
+  }
+  window.addEventListener('hashchange',view);view();
+  $('#back').addEventListener('click',function(e){e.preventDefault();location.hash='';});
+
+  document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$('#quote').scrollIntoView({behavior:'smooth'})})});
+  document.querySelectorAll('.product').forEach(function(b){b.addEventListener('click',function(){form.product.value=b.dataset.p;$('#quote').scrollIntoView({behavior:'smooth'})})});
+
+  function validate(){
+    var f=form,errs={},ph=f.phone.value.replace(/[\s\-()]/g,'').replace(/^\+/,'');
+    if(f.name.value.trim().length<2)errs.name='Enter your full name';
+    if(!/^(?:91|0)?[6-9]\d{9}$/.test(ph))errs.phone='Enter a valid 10-digit Indian mobile number';
+    if(f.company.value.trim().length<2)errs.company='Enter your company name';
+    if(f.city.value.trim().length<2)errs.city='Enter your city';
+    if(!f.dimensions.value.trim())errs.dimensions='Enter approximate screen size, e.g. 10 ft x 6 ft';
+    ['name','phone','company','city','dimensions'].forEach(function(k){
+      var el=f[k],s=el.parentNode.querySelector('small');
+      s.textContent=errs[k]||'';el.setAttribute('aria-invalid',errs[k]?'true':'false');
+    });
+    var first=Object.keys(errs)[0];if(first)f[first].focus();
+    return !first;
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy)return;
+    apiErr.hidden=true;
+    if(!validate())return;
+    busy=true;btn.disabled=true;btn.textContent='Sending your enquiry...';
+    setTimeout(function(){
+      if($('#fail').checked){
+        apiErr.textContent='We couldn\u2019t save your enquiry. Your details are kept, so please try again.';
+        apiErr.hidden=false;busy=false;btn.disabled=false;btn.textContent='Get a Free Quote';
+        return;
+      }
+      product=form.product.value;
+      location.hash='thank-you';
+      busy=false;btn.disabled=false;btn.textContent='Get a Free Quote';
+    },1100);
+  });
+})();
+</script>
+</body>
+</html>
